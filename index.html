@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toastmasters AH Counter</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header>
+      <h1>Toastmasters AH Counter</h1>
+      <p>Track speakers, silence fillers, and save session history.</p>
+    </header>
+
+    <section class="panel" id="session-form-panel">
+      <h2>New session</h2>
+      <label>
+        Session name
+        <input type="text" id="session-name" placeholder="Meeting name or date" />
+      </label>
+      <label>
+        Add Participant
+        <div style="display: flex; gap: 8px; align-items: end;">
+          <input type="text" id="participant-input" placeholder="Enter participant name" style="flex: 1;" />
+          <button id="add-participant-btn">Add</button>
+        </div>
+      </label>
+      <div id="participant-list"></div>
+      <button id="create-session-btn">Create Session</button>
+    </section>
+
+    <section class="panel" id="session-list-panel">
+      <div class="panel-header">
+        <h2>Saved sessions</h2>
+        <button id="clear-history-btn">Clear history</button>
+      </div>
+      <ul id="session-list" class="session-list"></ul>
+    </section>
+
+    <section class="panel" id="counter-panel">
+      <div class="panel-header">
+        <h2>Active session</h2>
+        <div>
+          <div id="active-session-name" class="session-title">No session selected</div>
+          <button id="export-report-btn">Export report</button>
+        </div>
+      </div>
+      <div id="participant-area" class="participant-area"></div>
+    </section>
+
+    <section class="panel" id="text-analysis-panel">
+      <h2>Text Analysis</h2>
+      <label>
+        Select Speaker
+        <select id="speaker-select"></select>
+      </label>
+      <label>
+        Paste Speech Text
+        <textarea id="speech-text" placeholder="Paste the speech transcript here..."></textarea>
+      </label>
+      <button id="analyze-btn">Analyze and Count Fillers</button>
+    </section>
+  </div>
+
+  <template id="participant-template">
+    <div class="participant-card">
+      <div class="participant-header">
+        <div class="participant-name"></div>
+        <div class="participant-header-controls">
+          <button class="toggle-btn" type="button" aria-expanded="false">Show</button>
+          <button class="delete-participant-btn" type="button" aria-label="Delete participant">Delete</button>
+        </div>
+      </div>
+      <div class="participant-content">
+        <div class="filler-counters"></div>
+        <div class="participant-label">Total: <span class="total-count">0</span></div>
+      </div>
+    </div>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
